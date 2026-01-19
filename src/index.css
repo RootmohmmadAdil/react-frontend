@@ -1,0 +1,79 @@
+:root {
+  --bg: #f5f7fb;
+  --text: #1f2937;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #4caf50;
+  --primary-600: #388e3c;
+  --surface: rgba(255,255,255,0.6);
+}
+
+.dark {
+  --bg: #0b1020;
+  --text: #e5e7eb;
+  --card: #121a2c;
+  --muted: #9ca3af;
+  --primary: #4caf50;
+  --primary-600: #3aa148;
+  --surface: rgba(18,26,44,0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 100%);
+  min-height: 100vh;
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* Glass card utility */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+}
+
+/* Button primitives */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.btn.primary-btn { background: var(--primary); color: #fff; }
+.btn.primary-btn:hover { background: var(--primary-600); transform: translateY(-1px); }
+.btn.secondary-btn { background: #e5e7eb; color: #111827; }
+.dark .btn.secondary-btn { background: #1f2937; color: #e5e7eb; }
+
+/* Skeleton loading */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 37%, rgba(255,255,255,0.05) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
